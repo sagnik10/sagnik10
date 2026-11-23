@@ -1,0 +1,35 @@
+name: Update Profile Index
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Refresh public repository count and sync date
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const { data: user } = await github.rest.users.getByUsername({ username: 'sagnik10' });
+            const today = new Date().toISOString().slice(0, 10);
+            const readmePath = 'README.md';
+            let content = fs.readFileSync(readmePath, 'utf8');
+            const block = `<!-- PROFILE-STATS-START -->\n> **Portfolio Index:** \`${user.public_repos}\` public repositories organized across 5 domains · Last synced: \`${today}\`\n<!-- PROFILE-STATS-END -->`;
+            content = content.replace(/<!-- PROFILE-STATS-START -->[\s\S]*?<!-- PROFILE-STATS-END -->/, block);
+            fs.writeFileSync(readmePath, content, 'utf8');
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || (git add README.md && git commit -m "chore: refresh profile repository index" && git push)

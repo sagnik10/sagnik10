@@ -1,0 +1,21 @@
+<svg width="900" height="210" viewBox="0 0 900 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="210" rx="16" fill="#F6F9FD"/>
+  <rect x="1" y="1" width="898" height="208" rx="15" stroke="#DCE4EE" stroke-width="2"/>
+  <circle cx="810" cy="45" r="110" fill="#EAF1FF" opacity="0.75"/>
+  <circle cx="850" cy="175" r="70" fill="#275CCE" opacity="0.06"/>
+
+  <!-- Brand mark -->
+  <rect x="44" y="38" width="44" height="44" rx="12" fill="#275CCE"/>
+  <text x="66" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="500">S.</text>
+
+  <!-- Status pill -->
+  <circle cx="110" cy="60" r="4.5" fill="#258066"/>
+  <text x="123" y="64" fill="#275CCE" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.4">SCIENTIST · BUILDER · EDUCATOR</text>
+
+  <!-- Main Heading -->
+  <text x="44" y="128" fill="#192A43" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="500" letter-spacing="-0.8">Sagnik Sen</text>
+  <text x="255" y="128" fill="#275CCE" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-style="italic">Turning data into understanding.</text>
+
+  <!-- Subtitle -->
+  <text x="44" y="164" fill="#54647A" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15">Project Scientist I at India Meteorological Department · New Delhi · Python, Data Science &amp; AI</text>
+</svg>
